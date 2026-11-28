@@ -1,0 +1,7 @@
+{
+  "name": "WanderNote",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
