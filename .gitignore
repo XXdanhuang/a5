@@ -481,3 +481,9 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+# Angular cache and build files
+/.angular/
+/node_modules/
+/dist/
+/www/
+/coverage/
