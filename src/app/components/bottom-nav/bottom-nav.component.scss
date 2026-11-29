@@ -98,3 +98,27 @@
   font-family: 'Nunito', sans-serif;
 }
 
+
+/* Vintage navigation theme */
+:host {
+  background: #f5eddc;
+  border-top: 1px solid #cdbb98;
+}
+
+nav {
+  background: #f5eddc;
+}
+
+.nav-item {
+  color: #795b40;
+}
+
+.nav-item.active {
+  background: #e5d6b8;
+  color: #62482f;
+}
+
+.add-circle {
+  background: #52634b;
+  box-shadow: 0 3px 8px rgba(82, 99, 75, 0.25);
+}

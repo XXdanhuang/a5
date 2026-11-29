@@ -1,13 +1,248 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>add-trip</ion-title>
-  </ion-toolbar>
-</ion-header>
+﻿<ion-content>
+  <main class="add-trip-container">
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">add-trip</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">A NEW PAGE IN YOUR STORY</p>
+        <h1>Record a Trip<span>.</span></h1>
+        <p class="header-note">
+          Every little adventure matters.
+        </p>
+      </div>
+
+      <div class="travel-stamp" aria-hidden="true">
+        <small>ADVENTURE</small>
+        <ion-icon name="airplane-outline"></ion-icon>
+        <small>AWAITS</small>
+      </div>
+    </header>
+
+    <form class="journal-paper" (ngSubmit)="saveTrip()">
+
+      <div class="paper-tape" aria-hidden="true"></div>
+
+      <section class="form-section">
+        <div class="section-title">
+          <span>01</span>
+          <h2>The destination</h2>
+        </div>
+
+        <label for="trip-title">Trip title *</label>
+        <input
+          id="trip-title"
+          name="title"
+          [(ngModel)]="title"
+          placeholder="A summer in Italy..."
+          maxlength="100"
+          required
+        />
+
+        <div class="form-grid">
+          <div>
+            <label for="destination">Destination *</label>
+            <input
+              id="destination"
+              name="destination"
+              [(ngModel)]="destination"
+              placeholder="Florence"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="country">Country *</label>
+            <input
+              id="country"
+              name="country"
+              [(ngModel)]="country"
+              placeholder="Italy"
+              required
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <div class="section-title">
+          <span>02</span>
+          <h2>When did you go?</h2>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label for="start-date">Start date *</label>
+            <input
+              id="start-date"
+              type="date"
+              name="startDate"
+              [(ngModel)]="startDate"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="end-date">End date *</label>
+            <input
+              id="end-date"
+              type="date"
+              name="endDate"
+              [(ngModel)]="endDate"
+              [min]="startDate"
+              required
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <div class="section-title">
+          <span>03</span>
+          <h2>Little memories</h2>
+        </div>
+
+        <p class="section-note">
+          Write a little story about your adventure.
+        </p>
+
+        <label for="notes">Your travel diary</label>
+
+        <textarea
+          id="notes"
+          name="notes"
+          [(ngModel)]="notes"
+          placeholder="What made this trip special?"
+          rows="5"
+          maxlength="2000"
+        ></textarea>
+
+        <p class="character-count">
+          {{ notes.length }} / 2000
+        </p>
+
+        <p class="rating-label">How was your adventure?</p>
+
+        <div class="star-rating" role="group" aria-label="Trip rating">
+          <button
+            *ngFor="let value of stars"
+            type="button"
+            class="star-button"
+            [class.selected]="value <= rating"
+            [attr.aria-label]="'Rate ' + value + ' out of 5 stars'"
+            [attr.aria-pressed]="rating === value"
+            (click)="setRating(value)"
+          >
+            <ion-icon
+              [name]="value <= rating ? 'star' : 'star-outline'"
+            ></ion-icon>
+          </button>
+        </div>
+
+        <p class="rating-caption">
+          {{ rating === 0 ? 'Tap a star to rate your trip' : rating + ' / 5 stars' }}
+        </p>
+      </section>
+
+      <section class="form-section">
+        <div class="section-title">
+          <span>04</span>
+          <h2>Picture-perfect moments</h2>
+        </div>
+
+        <p class="section-note">
+          Turn your memories into Polaroids.
+        </p>
+
+        <button
+          type="button"
+          class="upload-area"
+          (click)="photoInput.click()"
+          [disabled]="readingPhotos || photos.length >= 6"
+        >
+          <ion-icon name="camera-outline"></ion-icon>
+          <strong>{{ readingPhotos ? 'Reading photos...' : 'Add your photos' }}</strong>
+          <small>Up to 6 photos, 5 MB each</small>
+        </button>
+
+        <input
+          #photoInput
+          type="file"
+          accept="image/*"
+          multiple
+          hidden
+          (change)="onPhotosSelected($event)"
+        />
+
+        <div class="photo-grid" *ngIf="photos.length > 0">
+          <div
+            class="photo-polaroid"
+            *ngFor="let photo of photos; let i = index"
+          >
+            <div class="photo-tape" aria-hidden="true"></div>
+
+            <img [src]="photo" [alt]="'Travel photo ' + (i + 1)" />
+
+            <span>Memory {{ i + 1 }}</span>
+
+            <button
+              type="button"
+              class="remove-photo"
+              [attr.aria-label]="'Remove photo ' + (i + 1)"
+              (click)="removePhoto(i)"
+            >
+              <ion-icon name="close-outline"></ion-icon>
+            </button>
+          </div>
+        </div>
+
+        <p class="photo-count">{{ photos.length }} / 6 photos</p>
+      </section>
+
+      <label class="favorite-option">
+        <ion-icon name="heart-outline"></ion-icon>
+
+        <div>
+          <strong>A favorite adventure</strong>
+          <small>Keep this memory close to your heart.</small>
+        </div>
+
+        <input
+          type="checkbox"
+          name="favorite"
+          [(ngModel)]="favorite"
+        />
+      </label>
+
+      <div
+        class="error-message"
+        role="alert"
+        *ngIf="errorMessage"
+      >
+        {{ errorMessage }}
+      </div>
+
+      <button
+        type="submit"
+        class="save-button"
+        [disabled]="saving || readingPhotos"
+      >
+        <ion-icon name="checkmark-outline"></ion-icon>
+        {{ saving ? 'Saving your memory...' : 'Save my memory' }}
+      </button>
+
+      <button
+        type="button"
+        class="clear-button"
+        (click)="resetForm()"
+        [disabled]="saving || readingPhotos"
+      >
+        Clear form
+      </button>
+
+    </form>
+
+    <footer class="page-footer">
+      Collect moments, not things.
+    </footer>
+
+  </main>
 </ion-content>

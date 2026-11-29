@@ -1,21 +1,175 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title> Blank </ion-title>
-  </ion-toolbar>
-</ion-header>
+﻿<ion-content>
+  <main class="home-container">
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <header class="welcome-header">
+      <div>
+        <p class="eyebrow">YOUR LITTLE TRAVEL DIARY</p>
+        <h1>WanderNote<span>.</span></h1>
+        <p class="subtitle">Little moments, lasting memories.</p>
+      </div>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>
-      Start with Ionic
-      <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a>
+      <div class="brand-icon" aria-hidden="true">
+        <ion-icon name="airplane-outline"></ion-icon>
+      </div>
+    </header>
+
+    <section class="hero-card scrapbook-hero">
+
+  <div class="scrapbook-map" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <p class="hero-label">THE WORLD IS YOUR STORYBOOK</p>
+
+    <h2>Every journey<br>has a story.</h2>
+
+    <p class="handwritten hero-note">
+      Collect moments, not things.
     </p>
+
+    <a class="primary-button" routerLink="/add-trip">
+      <ion-icon name="add-outline" aria-hidden="true"></ion-icon>
+      Record a new trip
+    </a>
   </div>
+
+  <div class="scrapbook-collage" aria-hidden="true">
+
+    <div class="polaroid polaroid-back">
+      <div class="photo-scene scene-mountain"></div>
+      <span>Somewhere new...</span>
+      <div class="brass-pin"></div>
+    </div>
+
+    <div class="polaroid polaroid-front">
+      <div class="washi-tape"></div>
+      <div class="photo-scene scene-coast"></div>
+      <span>Little adventures</span>
+    </div>
+
+    <div class="passport-stamp">
+      <ion-icon name="airplane-outline"></ion-icon>
+      <span>EXPLORE</span>
+      <small>THE WORLD</small>
+    </div>
+
+  </div>
+
+</section>
+
+    <section class="stats-section">
+      <div class="section-heading">
+        <h2>Your travel story</h2>
+        <span class="small-label">So far...</span>
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-icon green">
+            <ion-icon name="map-outline" aria-hidden="true"></ion-icon>
+          </div>
+          <strong>{{ tripCount }}</strong>
+          <span>Trips</span>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon beige">
+            <ion-icon name="globe-outline" aria-hidden="true"></ion-icon>
+          </div>
+          <strong>{{ countryCount }}</strong>
+          <span>Countries</span>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon pink">
+            <ion-icon name="heart-outline" aria-hidden="true"></ion-icon>
+          </div>
+          <strong>{{ favoriteCount }}</strong>
+          <span>Favorites</span>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="memories-section">
+
+      <div class="section-heading">
+        <h2>Recent memories</h2>
+
+        <a routerLink="/journal" class="view-all">
+          View all
+          <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+        </a>
+      </div>
+
+      <p *ngIf="loading" role="status">
+        Loading your memories...
+      </p>
+
+      <div *ngIf="errorMessage" class="error-state" role="alert">
+        <p>{{ errorMessage }}</p>
+        <button class="secondary-button" (click)="loadTrips()">
+          Try again
+        </button>
+      </div>
+
+      <div
+        class="empty-state"
+        *ngIf="!loading && !errorMessage && recentTrips.length === 0">
+
+        <div class="empty-icon">
+          <ion-icon name="book-outline" aria-hidden="true"></ion-icon>
+        </div>
+
+        <h3>Your story starts here</h3>
+
+        <p>
+          Every adventure deserves a little space
+          in your journal.
+        </p>
+
+        <a routerLink="/add-trip" class="secondary-button">
+          Add your first memory
+        </a>
+      </div>
+
+      <div class="recent-grid" *ngIf="!loading && !errorMessage">
+
+        <a
+          class="memory-card"
+          *ngFor="let trip of recentTrips"
+          [routerLink]="['/trip-details', trip.id]">
+
+          <img
+            *ngIf="trip.photos.length > 0"
+            [src]="trip.photos[0]"
+            [alt]="'Travel memory from ' + trip.destination">
+
+          <div
+            class="photo-placeholder"
+            *ngIf="trip.photos.length === 0">
+            <ion-icon name="image-outline" aria-hidden="true"></ion-icon>
+          </div>
+
+          <div class="memory-info">
+            <h3>{{ trip.title }}</h3>
+            <p>
+              <ion-icon name="location-outline" aria-hidden="true"></ion-icon>
+              {{ trip.destination }}, {{ trip.country }}
+            </p>
+            <span>{{ trip.startDate | date:'MMM d, yyyy' }}</span>
+          </div>
+
+        </a>
+      </div>
+
+    </section>
+
+    <footer class="home-footer">
+      Made for the memories worth keeping.
+      <span aria-hidden="true">&#9825;</span>
+    </footer>
+
+  </main>
 </ion-content>
+

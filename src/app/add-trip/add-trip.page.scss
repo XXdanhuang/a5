@@ -1,0 +1,463 @@
+﻿:host {
+  display: block;
+}
+
+.add-trip-container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 28px 22px 24px;
+  color: #62482f;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 34px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: #796b55;
+  margin: 0 0 10px;
+}
+
+.page-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 6vw, 44px);
+  line-height: 1.15;
+  margin: 0;
+  color: #62482f;
+}
+
+.page-header h1 span {
+  color: #b89565;
+}
+
+.header-note {
+  font-family: 'Caveat', cursive;
+  font-size: 24px;
+  color: #795b40;
+  margin: 8px 0 0;
+}
+
+.travel-stamp {
+  width: 70px;
+  height: 80px;
+  flex-shrink: 0;
+  border: 2px dashed #9d5545;
+  color: #9d5545;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(10deg);
+  opacity: 0.8;
+}
+
+.travel-stamp ion-icon {
+  font-size: 30px;
+  margin: 5px;
+}
+
+.travel-stamp small {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Main journal paper */
+
+.journal-paper {
+  position: relative;
+  padding: 26px;
+  background: #fff9ed;
+  border: 1px solid #cdbb98;
+  border-radius: 5px;
+  box-shadow: 3px 5px 14px #795b4020;
+}
+
+.paper-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 100px;
+  height: 24px;
+  background: #c3a36f85;
+  transform: translateX(-50%) rotate(-3deg);
+  clip-path: polygon(
+    2% 0, 100% 0, 97% 25%,
+    100% 50%, 97% 75%, 100% 100%,
+    0 100%, 3% 75%, 0 50%, 3% 25%
+  );
+}
+
+.form-section {
+  padding: 20px 0 26px;
+  border-bottom: 1px dashed #cdbb98;
+}
+
+.form-section:first-of-type {
+  padding-top: 0;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.section-title span {
+  font-family: 'Caveat', cursive;
+  font-size: 25px;
+  font-weight: 700;
+  color: #9d5545;
+}
+
+.section-title h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  margin: 0;
+  color: #62482f;
+}
+
+.section-note {
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  color: #796b55;
+  margin: -6px 0 16px;
+}
+
+/* Form inputs */
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #62482f;
+}
+
+input:not([type="checkbox"]):not([type="file"]),
+textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 12px;
+  background: #f8f0df;
+  border: 1px solid #cdbb98;
+  border-radius: 5px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  color: #62482f;
+  outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #8c7a62;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #52634b;
+  box-shadow: 0 0 0 3px #52634b20;
+}
+
+button:focus-visible {
+  outline: 2px solid #52634b;
+  outline-offset: 3px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 155px;
+  line-height: 28px;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 27px,
+    #cdbb9860 27px,
+    #cdbb9860 28px
+  );
+  background-origin: content-box;
+}
+
+.character-count,
+.photo-count {
+  text-align: right;
+  color: #796b55;
+  font-size: 11px;
+  margin: 8px 0;
+}
+
+/* Star rating */
+
+.rating-label {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 20px;
+}
+
+.star-rating {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.star-button {
+  min-width: 44px;
+  min-height: 44px;
+  background: transparent;
+  color: #a58b60;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.star-button.selected {
+  color: #a77a32;
+}
+
+.rating-caption {
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 20px;
+  color: #796b55;
+  margin: 6px 0 0;
+}
+
+/* Photo upload */
+
+.upload-area {
+  width: 100%;
+  min-height: 145px;
+  border: 1px dashed #b69c74;
+  border-radius: 5px;
+  background: #eee1c8;
+  color: #62482f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+}
+
+.upload-area ion-icon {
+  font-size: 36px;
+  color: #795b40;
+}
+
+.upload-area small {
+  color: #796b55;
+  font-size: 12px;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.photo-polaroid {
+  position: relative;
+  background: #fffdf4;
+  padding: 7px 7px 10px;
+  border: 1px solid #cdbb98;
+  box-shadow: 2px 4px 7px #795b4030;
+  transform: rotate(-3deg);
+}
+
+.photo-polaroid:nth-child(even) {
+  transform: rotate(3deg);
+}
+
+.photo-polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.photo-polaroid span {
+  display: block;
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 20px;
+  margin-top: 5px;
+}
+
+.photo-tape {
+  position: absolute;
+  top: -8px;
+  left: 25%;
+  width: 50%;
+  height: 17px;
+  background: #c3a36f90;
+  transform: rotate(4deg);
+}
+
+.remove-photo {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #9d5545;
+  color: white;
+  font-size: 22px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+/* Favorite and save */
+
+.favorite-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 12px;
+  margin: 22px 0;
+  background: #f0dfd5;
+  border: 1px solid #d8b8a7;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.favorite-option ion-icon {
+  font-size: 28px;
+  color: #9d5545;
+}
+
+.favorite-option div {
+  flex: 1;
+}
+
+.favorite-option small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  margin-top: 5px;
+  color: #796b55;
+}
+
+.favorite-option input {
+  width: 20px;
+  height: 20px;
+  accent-color: #9d5545;
+}
+
+.save-button {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 6px;
+  background: #52634b;
+  color: #ffffff;
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.save-button ion-icon {
+  font-size: 23px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.clear-button {
+  display: block;
+  margin: 12px auto 0;
+  padding: 12px;
+  background: transparent;
+  color: #796b55;
+  font-family: 'Nunito', sans-serif;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.error-message {
+  padding: 12px;
+  margin-bottom: 16px;
+  background: #f3ded5;
+  border: 1px solid #c98e7b;
+  color: #873f30;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.page-footer {
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 24px;
+  color: #796b55;
+  padding: 24px 0 8px;
+}
+
+/* Mobile responsive layout */
+
+@media (max-width: 600px) {
+  .add-trip-container {
+    padding: 24px 18px;
+  }
+
+  .journal-paper {
+    padding: 20px 16px;
+  }
+
+  .section-title h2 {
+    font-size: 20px;
+  }
+
+  .form-grid {
+    gap: 10px;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  input:not([type="checkbox"]):not([type="file"]),
+  textarea {
+    font-size: 16px;
+    padding: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .star-rating {
+    gap: 0;
+  }
+
+  .star-button {
+    min-width: 40px;
+  }
+}

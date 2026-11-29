@@ -32,3 +32,34 @@
   --wn-heading-font: 'Playfair Display', serif;
   --wn-body-font: 'Nunito', sans-serif;
 }
+
+/* WanderNote Vintage Scrapbook Theme */
+:root {
+  --ion-background-color: #f5eddc;
+  --ion-text-color: #62482f;
+
+  --ion-color-primary: #52634b;
+  --ion-color-primary-rgb: 82, 99, 75;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #485742;
+  --ion-color-primary-tint: #63735d;
+
+  --ion-toolbar-background: #f5eddc;
+  --ion-card-background: #fff9ed;
+
+  --wn-background: #f5eddc;
+  --wn-primary: #52634b;
+  --wn-heading: #62482f;
+  --wn-light-green: #dce0ce;
+  --wn-accent: #b89565;
+  --wn-muted: #796b55;
+  --wn-border: #cdbb98;
+
+  --wn-paper: #e8d8b9;
+  --wn-paper-light: #fff9ed;
+  --wn-leather: #795b40;
+  --wn-stamp: #9d5545;
+
+  --wn-handwriting-font: 'Caveat', cursive;
+}
