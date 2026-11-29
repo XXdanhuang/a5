@@ -1,0 +1,465 @@
+﻿:host {
+  display: block;
+}
+
+.journal-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 26px 22px;
+  color: #62482f;
+}
+
+.journal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #796b55;
+  margin: 0 0 10px;
+}
+
+.journal-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 6vw, 48px);
+  color: #62482f;
+  margin: 0;
+}
+
+.journal-header h1 span {
+  color: #b89565;
+}
+
+.header-note {
+  font-family: 'Caveat', cursive;
+  font-size: 24px;
+  color: #795b40;
+  margin: 8px 0 0;
+}
+
+.header-compass {
+  font-size: 62px;
+  color: #a88a5e;
+  transform: rotate(15deg);
+  flex-shrink: 0;
+}
+
+/* Search and filters */
+
+.journal-controls {
+  margin-bottom: 22px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  min-height: 48px;
+  background: #fff9ed;
+  border: 1px solid #cdbb98;
+  border-radius: 6px;
+}
+
+.search-box ion-icon {
+  font-size: 22px;
+  color: #795b40;
+}
+
+.search-box input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #62482f;
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+}
+
+.search-box:focus-within {
+  outline: 2px solid #52634b;
+}
+
+.search-box button {
+  background: transparent;
+  min-width: 32px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.filter-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.filter-row button {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px;
+  background: #f5eddb;
+  border: 1px solid #cdbb98;
+  border-radius: 6px;
+  color: #795b40;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-row button.active {
+  background: #52634b;
+  color: white;
+  border-color: #52634b;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  font-size: 13px;
+  color: #796b55;
+}
+
+.result-row select {
+  background: #f5eddb;
+  color: #62482f;
+  border: 1px solid #cdbb98;
+  border-radius: 4px;
+  padding: 9px;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* Vintage scrapbook */
+
+.scrapbook {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 26px 24px;
+  background: #e8d8b9;
+  border: 1px solid #bda780;
+  border-radius: 6px;
+  box-shadow: 3px 6px 15px #795b4025;
+}
+
+.scrapbook::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url('/assets/scrapbook/vintage-map.jpg');
+  background-size: 700px auto;
+  background-position: center top;
+  background-repeat: repeat;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.scrapbook-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  color: #795b40;
+}
+
+.scrapbook-heading span {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.scrapbook-heading ion-icon {
+  font-size: 27px;
+  transform: rotate(-20deg);
+}
+
+/* Travel timeline */
+
+.timeline {
+  position: relative;
+  padding: 10px 0 30px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 2px dashed #927b58;
+  opacity: 0.85;
+}
+
+.timeline-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 38px;
+  margin-bottom: 32px;
+}
+
+.timeline-entry:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 13px;
+  height: 13px;
+  border: 2px solid #795b40;
+  border-radius: 50%;
+  background: #fff9ed;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.memory-card {
+  position: relative;
+  transform: rotate(-4deg);
+  width: 100%;
+  max-width: 290px;
+  justify-self: center;
+  z-index: 1;
+}
+
+.memory-card::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 20px;
+  border-top: 2px dashed #927b58;
+  pointer-events: none;
+}
+
+.timeline-entry.reverse .memory-card {
+  grid-column: 2;
+  grid-row: 1;
+  transform: rotate(4deg);
+}
+
+.timeline-entry.reverse .memory-card::after {
+  left: auto;
+  right: 100%;
+}
+
+.timeline-entry.reverse .memory-decoration {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+/* Passport stamps */
+
+.memory-decoration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+}
+
+.country-stamp {
+  width: 110px;
+  min-height: 105px;
+  box-sizing: border-box;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  border: 2px dashed #9d5545;
+  border-radius: 4px;
+  color: #9d5545;
+  opacity: 0.85;
+  transform: rotate(10deg);
+  text-align: center;
+}
+
+.country-stamp span {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.country-stamp ion-icon {
+  font-size: 27px;
+}
+
+.country-stamp strong {
+  max-width: 100%;
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.country-stamp small {
+  font-size: 10px;
+}
+
+.reverse .country-stamp {
+  transform: rotate(-10deg);
+  color: #52634b;
+  border-color: #52634b;
+}
+
+.handwritten-note {
+  font-family: 'Caveat', cursive;
+  font-size: 23px;
+  text-align: center;
+  color: #795b40;
+  transform: rotate(-5deg);
+  margin: 0;
+}
+
+.scrapbook-ending {
+  text-align: center;
+  color: #795b40;
+  margin-top: 20px;
+}
+
+.scrapbook-ending ion-icon {
+  font-size: 24px;
+  color: #9d5545;
+}
+
+.scrapbook-ending p {
+  font-family: 'Caveat', cursive;
+  font-size: 24px;
+  margin: 5px 0;
+}
+
+/* Empty and loading states */
+
+.status-message {
+  text-align: center;
+  padding: 30px 0;
+  color: #796b55;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  background: #eee1c8;
+  border: 1px dashed #b69c74;
+  border-radius: 6px;
+}
+
+.empty-state > ion-icon {
+  font-size: 40px;
+  color: #52634b;
+}
+
+.empty-state h2 {
+  font-family: 'Playfair Display', serif;
+  color: #62482f;
+  font-size: 25px;
+}
+
+.empty-state p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #796b55;
+}
+
+.empty-state a,
+.empty-state button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 12px 18px;
+  background: #52634b;
+  color: white;
+  border-radius: 5px;
+  text-decoration: none;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.journal-footer {
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 23px;
+  color: #796b55;
+  margin-top: 24px;
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid #52634b;
+  outline-offset: 3px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+  .journal-container {
+    padding: 24px 18px;
+  }
+
+  .header-compass {
+    font-size: 48px;
+  }
+
+  .scrapbook {
+    padding: 20px 14px;
+  }
+
+  .timeline-entry {
+    gap: 24px;
+    margin-bottom: 30px;
+  }
+
+  .memory-card::after {
+    width: 13px;
+  }
+
+  .country-stamp {
+    width: 85px;
+    min-height: 90px;
+  }
+
+  .handwritten-note {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .timeline-entry {
+    gap: 16px;
+  }
+
+  .country-stamp {
+    width: 70px;
+  }
+
+  .country-stamp strong {
+    font-size: 11px;
+  }
+
+  .handwritten-note {
+    font-size: 18px;
+  }
+}

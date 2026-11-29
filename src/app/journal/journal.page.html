@@ -1,13 +1,178 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>journal</ion-title>
-  </ion-toolbar>
-</ion-header>
+﻿<ion-content>
+  <main class="journal-container">
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">journal</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <header class="journal-header">
+      <div>
+        <p class="eyebrow">THE JOURNEY SO FAR</p>
+        <h1>My Journal<span>.</span></h1>
+        <p class="header-note">
+          A collection of little adventures.
+        </p>
+      </div>
+
+      <div class="header-compass" aria-hidden="true">
+        <ion-icon name="compass-outline"></ion-icon>
+      </div>
+    </header>
+
+    <section class="journal-controls">
+
+      <div class="search-box">
+        <ion-icon name="search-outline"></ion-icon>
+
+        <input
+          type="search"
+          [(ngModel)]="searchQuery"
+          placeholder="Find a little memory..."
+          aria-label="Search travel memories"
+        />
+
+        <button
+          *ngIf="searchQuery"
+          type="button"
+          (click)="clearSearch()"
+          aria-label="Clear search"
+        >
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
+      </div>
+
+      <div class="filter-row">
+
+        <button
+          type="button"
+          [class.active]="filter === 'all'"
+          [attr.aria-pressed]="filter === 'all'"
+          (click)="setFilter('all')"
+        >
+          All trips ({{ trips.length }})
+        </button>
+
+        <button
+          type="button"
+          [class.active]="filter === 'favorites'"
+          [attr.aria-pressed]="filter === 'favorites'"
+          (click)="setFilter('favorites')"
+        >
+          <ion-icon name="heart-outline"></ion-icon>
+          Favorites ({{ favoriteCount }})
+        </button>
+
+      </div>
+
+      <div class="result-row">
+        <span>
+          {{ filteredTrips.length }}
+          {{ filteredTrips.length === 1 ? 'memory' : 'memories' }}
+        </span>
+
+        <select
+          [(ngModel)]="sortOrder"
+          aria-label="Sort trips by travel date"
+        >
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+        </select>
+      </div>
+
+    </section>
+
+    <p class="status-message" *ngIf="loading">
+      Opening your journal...
+    </p>
+
+    <div class="empty-state" *ngIf="!loading && errorMessage">
+      <p role="alert">{{ errorMessage }}</p>
+      <button type="button" (click)="loadTrips()">
+        Try again
+      </button>
+    </div>
+
+    <section
+      class="scrapbook"
+      *ngIf="!loading && !errorMessage && filteredTrips.length > 0"
+      aria-label="Travel timeline"
+    >
+
+      <div class="scrapbook-heading">
+        <span>TRAVEL MEMORIES</span>
+        <ion-icon name="airplane-outline"></ion-icon>
+      </div>
+
+      <div class="timeline">
+
+        <div
+          class="timeline-entry"
+          *ngFor="let trip of filteredTrips; let i = index; trackBy: trackByTrip"
+          [class.reverse]="i % 2 !== 0"
+        >
+
+          <div class="timeline-dot" aria-hidden="true"></div>
+
+          <div class="memory-card">
+            <app-trip-card [trip]="trip"></app-trip-card>
+          </div>
+
+          <div class="memory-decoration" aria-hidden="true">
+
+            <div class="country-stamp">
+              <span>EXPLORE</span>
+              <ion-icon name="airplane-outline"></ion-icon>
+              <strong>{{ trip.country }}</strong>
+              <small>{{ trip.startDate | date:'yyyy':'UTC' }}</small>
+            </div>
+
+            <p class="handwritten-note">
+              {{ i % 2 === 0 ? 'Little adventures' : 'Wish you were here' }}
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="scrapbook-ending">
+        <ion-icon name="heart-outline"></ion-icon>
+        <p>More memories to come...</p>
+      </div>
+
+    </section>
+
+    <section
+      class="empty-state"
+      *ngIf="!loading && !errorMessage && filteredTrips.length === 0"
+    >
+      <ion-icon name="book-outline"></ion-icon>
+
+      <h2>
+        {{ trips.length === 0 ? 'Your journey begins here' : 'No memories found' }}
+      </h2>
+
+      <p>
+        {{ trips.length === 0
+          ? 'Every adventure deserves a page in your journal.'
+          : 'Try another search or change your filter.' }}
+      </p>
+
+      <a routerLink="/add-trip" *ngIf="trips.length === 0">
+        <ion-icon name="add-outline"></ion-icon>
+        Record your first trip
+      </a>
+
+      <button
+        type="button"
+        *ngIf="trips.length > 0"
+        (click)="clearSearch(); setFilter('all')"
+      >
+        Show all memories
+      </button>
+
+    </section>
+
+    <footer class="journal-footer">
+      Collect moments, not things.
+    </footer>
+
+  </main>
 </ion-content>

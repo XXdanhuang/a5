@@ -1,0 +1,58 @@
+﻿<a
+  class="polaroid-card"
+  [routerLink]="['/trip-details', trip.id]"
+  [attr.aria-label]="'View trip: ' + trip.title"
+>
+  <div class="paper-tape" aria-hidden="true"></div>
+
+  <div class="photo-area">
+
+    <img
+      *ngIf="trip.photos.length > 0; else noPhoto"
+      [src]="trip.photos[0]"
+      [alt]="trip.title"
+      loading="lazy"
+    />
+
+    <ng-template #noPhoto>
+      <div class="photo-placeholder">
+        <ion-icon name="image-outline"></ion-icon>
+        <span>A little memory</span>
+      </div>
+    </ng-template>
+
+    <div
+      class="favorite-mark"
+      *ngIf="trip.favorite"
+      aria-label="Favorite trip"
+    >
+      <ion-icon name="heart"></ion-icon>
+    </div>
+
+    <div class="photo-number" *ngIf="trip.photos.length > 1">
+      <ion-icon name="image-outline"></ion-icon>
+      {{ trip.photos.length }}
+    </div>
+
+  </div>
+
+  <div class="polaroid-caption">
+
+    <h3>{{ trip.title }}</h3>
+
+    <p class="trip-location">
+      <ion-icon name="location-outline"></ion-icon>
+      {{ trip.destination }}, {{ trip.country }}
+    </p>
+
+    <p class="trip-date">
+      {{ trip.startDate | date:'MMM d, y':'UTC' }}
+    </p>
+
+    <div class="trip-rating" *ngIf="trip.rating > 0">
+      <ion-icon name="star"></ion-icon>
+      {{ trip.rating }} / 5
+    </div>
+
+  </div>
+</a>
