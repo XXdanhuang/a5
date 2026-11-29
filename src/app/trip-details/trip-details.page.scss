@@ -1,0 +1,460 @@
+﻿:host {
+  display: block;
+}
+
+.details-container {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 24px 22px 30px;
+  color: #62482f;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: #52634b;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back-link ion-icon {
+  font-size: 21px;
+}
+
+.favorite-button {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #eee0cc;
+  color: #a55c4d;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.favorite-button.is-favorite {
+  background: #f0d9d3;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: #796b55;
+  margin: 0 0 10px;
+}
+
+.memory-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 6vw, 48px);
+  line-height: 1.2;
+  color: #62482f;
+  margin: 0 0 18px;
+  overflow-wrap: anywhere;
+}
+
+.memory-header h1 span {
+  color: #b89565;
+}
+
+.memory-meta {
+  margin-bottom: 24px;
+}
+
+.memory-meta p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #796b55;
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.memory-meta ion-icon {
+  color: #795b40;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+/* Vintage photo album */
+
+.photo-scrapbook {
+  position: relative;
+  padding: 24px 22px 20px;
+  background:
+    linear-gradient(#e8d8b988, #e8d8b988),
+    url('/assets/scrapbook/vintage-map.jpg') center / cover;
+  border: 1px solid #bda780;
+  border-radius: 6px;
+  box-shadow: 3px 5px 12px #795b4020;
+  margin-bottom: 36px;
+}
+
+.section-label {
+  font-family: 'Playfair Display', serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 25px 18px;
+}
+
+.polaroid {
+  position: relative;
+  background: #fff9e9;
+  border: 1px solid #d3c09b;
+  padding: 9px 9px 12px;
+  margin: 0;
+  min-width: 0;
+  box-shadow: 3px 5px 10px #62482f40;
+  transform: rotate(-3deg);
+}
+
+.polaroid:nth-child(even) {
+  transform: rotate(4deg);
+}
+
+.polaroid:first-child {
+  grid-column: 1 / -1;
+  width: 86%;
+  justify-self: center;
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.2;
+  object-fit: cover;
+  filter: sepia(10%) saturate(90%);
+}
+
+.polaroid:first-child img {
+  aspect-ratio: 1.5;
+}
+
+.polaroid figcaption {
+  font-family: 'Caveat', cursive;
+  font-size: 21px;
+  text-align: center;
+  padding-top: 10px;
+  overflow-wrap: anywhere;
+}
+
+.tape,
+.paper-tape {
+  position: absolute;
+  top: -10px;
+  left: 35%;
+  width: 30%;
+  height: 22px;
+  background: #b99a6488;
+  transform: rotate(-5deg);
+  z-index: 2;
+  pointer-events: none;
+  clip-path: polygon(
+    0 0, 100% 0, 96% 25%, 100% 50%,
+    96% 75%, 100% 100%, 0 100%,
+    4% 75%, 0 50%, 4% 25%
+  );
+}
+
+.passport-stamp {
+  width: 105px;
+  min-height: 100px;
+  padding: 8px;
+  margin: 24px 5px 5px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #9d5545;
+  border: 2px dashed #9d5545;
+  transform: rotate(9deg);
+  text-align: center;
+}
+
+.passport-stamp span,
+.passport-stamp small {
+  font-size: 10px;
+}
+
+.passport-stamp strong {
+  max-width: 100%;
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.passport-stamp ion-icon {
+  font-size: 28px;
+}
+
+/* Handwritten diary paper */
+
+.diary-paper {
+  position: relative;
+  background: #fff9ed;
+  padding: 28px 22px 24px;
+  border: 1px solid #cdbb98;
+  border-radius: 5px;
+  box-shadow: 2px 5px 12px #795b4015;
+  margin: 30px 0 24px;
+}
+
+.diary-paper h2 {
+  font-family: 'Playfair Display', serif;
+  color: #62482f;
+  font-size: 27px;
+  margin: 0 0 10px;
+}
+
+.diary-subtitle {
+  font-family: 'Caveat', cursive;
+  color: #927b58;
+  font-size: 23px;
+  margin: 0 0 18px;
+}
+
+.diary-text {
+  min-height: 136px;
+  background: repeating-linear-gradient(
+    transparent 0px,
+    transparent 33px,
+    #d8c7a6 33px,
+    #d8c7a6 34px
+  );
+  font-family: 'Caveat', cursive;
+  font-size: 24px;
+  line-height: 34px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.rating-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px dashed #cdbb98;
+  padding-top: 18px;
+  margin-top: 20px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rating-stars {
+  display: flex;
+  gap: 5px;
+  color: #a78346;
+  font-size: 23px;
+}
+
+/* Edit form */
+
+.edit-paper label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 13px;
+  font-weight: 700;
+  min-width: 0;
+}
+
+.edit-paper input,
+.edit-paper textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px;
+  background: #f5eddb;
+  color: #62482f;
+  border: 1px solid #cdbb98;
+  border-radius: 5px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+}
+
+.edit-paper textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.rating-label {
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 22px;
+}
+
+.editable-stars button {
+  background: transparent;
+  color: #a78346;
+  font-size: 28px;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+/* Actions */
+
+.action-row {
+  display: flex;
+  gap: 12px;
+}
+
+.action-row button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 8px;
+  border-radius: 5px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.action-row ion-icon {
+  font-size: 20px;
+}
+
+.primary-button {
+  background: #52634b;
+  color: white;
+}
+
+.delete-button {
+  background: transparent;
+  border: 1px solid #a55c4d;
+  color: #a55c4d;
+}
+
+.secondary-button {
+  background: #f5eddb;
+  border: 1px solid #cdbb98;
+  color: #795b40;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #52634b;
+  outline-offset: 3px;
+}
+
+.success-message,
+.error-message {
+  padding: 12px;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.success-message {
+  background: #e2eadb;
+  color: #435945;
+}
+
+.error-message {
+  background: #f0d9d3;
+  color: #8b4437;
+}
+
+.memory-footer {
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  color: #796b55;
+  margin-top: 28px;
+}
+
+.memory-footer ion-icon {
+  color: #a55c4d;
+}
+
+.status-message,
+.missing-memory {
+  text-align: center;
+  padding: 40px 15px;
+}
+
+.missing-memory ion-icon {
+  font-size: 45px;
+  color: #52634b;
+}
+
+.missing-memory a {
+  color: #52634b;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .details-container {
+    padding: 22px 18px 26px;
+  }
+
+  .photo-scrapbook {
+    padding: 22px 15px;
+  }
+
+  .photo-gallery {
+    gap: 22px 12px;
+  }
+
+  .polaroid:first-child {
+    width: 92%;
+  }
+
+  .diary-paper {
+    padding: 25px 18px 22px;
+  }
+
+  .polaroid figcaption {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 380px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .editable-stars {
+    gap: 0;
+  }
+}

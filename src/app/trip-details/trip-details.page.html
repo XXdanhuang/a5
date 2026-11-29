@@ -1,13 +1,233 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>trip-details</ion-title>
-  </ion-toolbar>
-</ion-header>
+﻿<ion-content>
+  <main class="details-container">
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">trip-details</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <div class="top-bar">
+      <a routerLink="/journal" class="back-link">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+        Back to Journal
+      </a>
+
+      <button
+        *ngIf="trip"
+        class="favorite-button"
+        type="button"
+        [class.is-favorite]="trip.favorite"
+        [disabled]="saving || editing"
+        [attr.aria-pressed]="trip.favorite"
+        [attr.aria-label]="trip.favorite ? 'Remove from favorites' : 'Add to favorites'"
+        (click)="toggleFavorite()"
+      >
+        <ion-icon
+          [name]="trip.favorite ? 'heart' : 'heart-outline'"
+        ></ion-icon>
+      </button>
+    </div>
+
+    <p *ngIf="loading" class="status-message">
+      Opening your memory...
+    </p>
+
+    <ng-container *ngIf="!loading && trip">
+
+      <header class="memory-header">
+        <p class="eyebrow">A PAGE FROM MY JOURNEY</p>
+
+        <h1>{{ trip.title }}<span>.</span></h1>
+
+        <div class="memory-meta">
+          <p>
+            <ion-icon name="location-outline"></ion-icon>
+            {{ trip.destination }}, {{ trip.country }}
+          </p>
+
+          <p>
+            <ion-icon name="calendar-outline"></ion-icon>
+            {{ trip.startDate | date:'MMM d, y':'UTC' }}
+            -
+            {{ trip.endDate | date:'MMM d, y':'UTC' }}
+          </p>
+        </div>
+      </header>
+
+      <section class="photo-scrapbook" *ngIf="trip.photos.length > 0">
+
+        <div class="section-label">
+          POSTCARDS FROM MY JOURNEY
+        </div>
+
+        <div class="photo-gallery">
+
+          <figure
+            class="polaroid"
+            *ngFor="let photo of trip.photos; let i = index"
+          >
+            <div class="tape" aria-hidden="true"></div>
+
+            <img
+              [src]="photo"
+              [alt]="trip.title + ' - photo ' + (i + 1)"
+              loading="lazy"
+            />
+
+            <figcaption>
+              {{ i === 0 ? trip.destination + ', ' + trip.country : 'Memory No. ' + (i + 1) }}
+            </figcaption>
+          </figure>
+
+        </div>
+
+        <div class="passport-stamp" aria-hidden="true">
+          <span>MEMORIES FROM</span>
+          <ion-icon name="airplane-outline"></ion-icon>
+          <strong>{{ trip.country }}</strong>
+          <small>{{ trip.startDate | date:'yyyy':'UTC' }}</small>
+        </div>
+
+      </section>
+
+      <section class="diary-paper" *ngIf="!editing">
+
+        <div class="paper-tape" aria-hidden="true"></div>
+
+        <h2>Little memories</h2>
+
+        <p class="diary-subtitle">
+          The moments I want to remember.
+        </p>
+
+        <p class="diary-text">
+          {{ trip.notes || 'Some memories are too beautiful for words.' }}
+        </p>
+
+        <div class="rating-section">
+          <span>My experience</span>
+
+          <div class="rating-stars"
+            [attr.aria-label]="trip.rating + ' out of 5 stars'">
+            <ion-icon
+              *ngFor="let number of stars"
+              [name]="number <= trip.rating ? 'star' : 'star-outline'"
+            ></ion-icon>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="diary-paper edit-paper" *ngIf="editing && draft">
+
+        <div class="paper-tape" aria-hidden="true"></div>
+
+        <h2>Rewrite a little memory</h2>
+
+        <label>
+          Trip title *
+          <input [(ngModel)]="draft.title" />
+        </label>
+
+        <div class="form-row">
+          <label>
+            Destination *
+            <input [(ngModel)]="draft.destination" />
+          </label>
+
+          <label>
+            Country *
+            <input [(ngModel)]="draft.country" />
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            Start date *
+            <input type="date" [(ngModel)]="draft.startDate" />
+          </label>
+
+          <label>
+            End date *
+            <input type="date" [(ngModel)]="draft.endDate" />
+          </label>
+        </div>
+
+        <label>
+          Your travel diary
+          <textarea rows="6" [(ngModel)]="draft.notes"></textarea>
+        </label>
+
+        <p class="rating-label">My experience</p>
+
+        <div class="rating-stars editable-stars">
+          <button
+            *ngFor="let number of stars"
+            type="button"
+            [attr.aria-label]="'Rate ' + number + ' stars'"
+            [attr.aria-pressed]="draft.rating === number"
+            (click)="draft.rating = number"
+          >
+            <ion-icon
+              [name]="number <= draft.rating ? 'star' : 'star-outline'"
+            ></ion-icon>
+          </button>
+        </div>
+
+      </section>
+
+      <p class="success-message" role="status" *ngIf="successMessage">
+        {{ successMessage }}
+      </p>
+
+      <p class="error-message" role="alert" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </p>
+
+      <div class="action-row" *ngIf="!editing">
+
+        <button class="primary-button"
+          [disabled]="saving"
+          (click)="startEditing()">
+          <ion-icon name="create-outline"></ion-icon>
+          Edit memory
+        </button>
+
+        <button class="delete-button"
+          [disabled]="saving"
+          (click)="deleteTrip()">
+          <ion-icon name="trash-outline"></ion-icon>
+          Delete
+        </button>
+
+      </div>
+
+      <div class="action-row" *ngIf="editing">
+
+        <button class="primary-button"
+          [disabled]="saving"
+          (click)="saveChanges()">
+          <ion-icon name="checkmark-outline"></ion-icon>
+          {{ saving ? 'Saving...' : 'Save changes' }}
+        </button>
+
+        <button class="secondary-button"
+          [disabled]="saving"
+          (click)="cancelEditing()">
+          <ion-icon name="close-outline"></ion-icon>
+          Cancel
+        </button>
+
+      </div>
+
+      <footer class="memory-footer">
+        Some places stay in our hearts forever.
+        <ion-icon name="heart-outline"></ion-icon>
+      </footer>
+
+    </ng-container>
+
+    <section class="missing-memory" *ngIf="!loading && !trip">
+      <ion-icon name="book-outline"></ion-icon>
+      <h2>A missing page</h2>
+      <p>{{ errorMessage }}</p>
+      <a routerLink="/journal">Return to Journal</a>
+    </section>
+
+  </main>
 </ion-content>
