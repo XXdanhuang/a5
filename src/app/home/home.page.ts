@@ -1,4 +1,5 @@
-﻿import { Component, ChangeDetectorRef } from '@angular/core';
+﻿import { TripCardComponent } from '../components/trip-card/trip-card.component';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { IonContent, IonIcon } from '@ionic/angular';
@@ -23,7 +24,7 @@ import { TripStorageService } from '../services/trip-storage.service';
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
   standalone: true,
-  imports: [CommonModule, RouterLink, IonContent, IonIcon]
+  imports: [TripCardComponent, CommonModule, RouterLink, IonContent, IonIcon]
 })
 export class HomePage {
 
@@ -93,6 +94,7 @@ export class HomePage {
     }
   }
 }
+
 
 
 

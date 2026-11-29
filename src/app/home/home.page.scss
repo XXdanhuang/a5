@@ -908,3 +908,44 @@ button:focus-visible {
   box-shadow: 3px 5px 8px rgba(74, 49, 25, 0.25);
 }
 
+
+/* Reusable scrapbook trip cards */
+
+.recent-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 28px 22px;
+  padding: 18px 8px 20px;
+}
+
+.recent-grid app-trip-card {
+  display: block;
+  min-width: 0;
+  transform: rotate(-3deg);
+}
+
+.recent-grid app-trip-card:nth-child(even) {
+  transform: rotate(3deg);
+  margin-top: 12px;
+}
+
+.recent-grid app-trip-card:nth-child(3n) {
+  transform: rotate(-2deg);
+}
+
+@media (max-width: 600px) {
+  .recent-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 14px;
+    padding: 16px 4px 18px;
+  }
+}
+
+@media (max-width: 340px) {
+  .recent-grid {
+    grid-template-columns: 1fr;
+    padding: 16px 20px;
+  }
+}
+

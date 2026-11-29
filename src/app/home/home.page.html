@@ -133,35 +133,16 @@
         </a>
       </div>
 
-      <div class="recent-grid" *ngIf="!loading && !errorMessage">
-
-        <a
-          class="memory-card"
+            <div
+        class="recent-grid"
+        *ngIf="!loading && !errorMessage && recentTrips.length > 0"
+      >
+        <app-trip-card
           *ngFor="let trip of recentTrips"
-          [routerLink]="['/trip-details', trip.id]">
-
-          <img
-            *ngIf="trip.photos.length > 0"
-            [src]="trip.photos[0]"
-            [alt]="'Travel memory from ' + trip.destination">
-
-          <div
-            class="photo-placeholder"
-            *ngIf="trip.photos.length === 0">
-            <ion-icon name="image-outline" aria-hidden="true"></ion-icon>
-          </div>
-
-          <div class="memory-info">
-            <h3>{{ trip.title }}</h3>
-            <p>
-              <ion-icon name="location-outline" aria-hidden="true"></ion-icon>
-              {{ trip.destination }}, {{ trip.country }}
-            </p>
-            <span>{{ trip.startDate | date:'MMM d, yyyy' }}</span>
-          </div>
-
-        </a>
+          [trip]="trip"
+        ></app-trip-card>
       </div>
+
 
     </section>
 
@@ -172,4 +153,5 @@
 
   </main>
 </ion-content>
+
 

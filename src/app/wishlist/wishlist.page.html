@@ -1,13 +1,239 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>wishlist</ion-title>
-  </ion-toolbar>
-</ion-header>
+﻿<ion-content>
+  <main class="wishlist-container">
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">wishlist</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">PLACES MY HEART WANTS TO GO</p>
+        <h1>My Wishlist<span>.</span></h1>
+        <p class="handwritten">Somewhere, someday...</p>
+      </div>
+
+      <ion-icon
+        class="header-icon"
+        name="heart-outline"
+        aria-hidden="true">
+      </ion-icon>
+    </header>
+
+    <section class="dream-ticket">
+
+      <div class="ticket-label">
+        ONE WAY TO SOMEWHERE NEW
+        <ion-icon name="airplane-outline"></ion-icon>
+      </div>
+
+      <h2>Dream it. Go there.</h2>
+
+      <div class="dream-stats">
+        <div>
+          <strong>{{ items.length }}</strong>
+          <span>Destinations</span>
+        </div>
+
+        <div>
+          <strong>{{ dreamingCount }}</strong>
+          <span>Dreaming</span>
+        </div>
+
+        <div>
+          <strong>{{ visitedCount }}</strong>
+          <span>Visited</span>
+        </div>
+      </div>
+
+      <div class="progress-label">
+        <span>Dreams come true</span>
+        <strong>{{ progress }}%</strong>
+      </div>
+
+      <progress
+        [value]="progress"
+        max="100"
+        aria-label="Wishlist completion">
+      </progress>
+
+      <p class="ticket-note">
+        The world is waiting for you.
+      </p>
+
+    </section>
+
+    <button
+      class="add-button"
+      *ngIf="!showForm"
+      (click)="showForm = true; successMessage = ''">
+      <ion-icon name="add-outline"></ion-icon>
+      Add a dream destination
+    </button>
+
+    <section class="destination-form" *ngIf="showForm">
+
+      <div class="paper-tape" aria-hidden="true"></div>
+
+      <h2>Dear future me...</h2>
+
+      <label>
+        Destination *
+        <input
+          [(ngModel)]="destination"
+          placeholder="e.g. Kyoto"
+          maxlength="80">
+      </label>
+
+      <label>
+        Country *
+        <input
+          [(ngModel)]="country"
+          placeholder="e.g. Japan"
+          maxlength="80">
+      </label>
+
+      <label>
+        Why I want to go
+        <textarea
+          [(ngModel)]="notes"
+          rows="4"
+          placeholder="Things to see, food to try, little dreams...">
+        </textarea>
+      </label>
+
+      <div class="form-actions">
+        <button
+          class="primary-button"
+          [disabled]="saving"
+          (click)="addItem()">
+          {{ saving ? 'Saving...' : 'Save my dream' }}
+        </button>
+
+        <button
+          class="secondary-button"
+          [disabled]="saving"
+          (click)="cancelForm()">
+          Cancel
+        </button>
+      </div>
+
+    </section>
+
+    <p class="error-message" role="alert" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+
+    <p class="success-message" role="status" *ngIf="successMessage">
+      {{ successMessage }}
+    </p>
+
+    <div class="section-heading">
+      <h2>Places to remember</h2>
+      <span>{{ filteredItems.length }} places</span>
+    </div>
+
+    <div class="filters">
+      <button
+        [class.active]="filter === 'all'"
+        [attr.aria-pressed]="filter === 'all'"
+        (click)="setFilter('all')">
+        All
+      </button>
+
+      <button
+        [class.active]="filter === 'dreaming'"
+        [attr.aria-pressed]="filter === 'dreaming'"
+        (click)="setFilter('dreaming')">
+        Dreaming
+      </button>
+
+      <button
+        [class.active]="filter === 'visited'"
+        [attr.aria-pressed]="filter === 'visited'"
+        (click)="setFilter('visited')">
+        Visited
+      </button>
+    </div>
+
+    <p class="status-message" *ngIf="loading">
+      Opening your travel dreams...
+    </p>
+
+    <section class="destination-grid" *ngIf="!loading">
+
+      <article
+        class="postcard"
+        *ngFor="let item of filteredItems"
+        [class.visited]="item.visited">
+
+        <div class="paper-tape" aria-hidden="true"></div>
+
+        <div class="postcard-top">
+          <span>WISH YOU WERE HERE</span>
+          <div class="mini-stamp" aria-hidden="true">
+            <ion-icon name="airplane-outline"></ion-icon>
+          </div>
+        </div>
+
+        <h3>{{ item.destination }}</h3>
+
+        <p class="country">
+          <ion-icon name="location-outline"></ion-icon>
+          {{ item.country }}
+        </p>
+
+        <p class="destination-note">
+          {{ item.notes || 'A little adventure waiting to happen.' }}
+        </p>
+
+        <div class="visited-stamp" *ngIf="item.visited">
+          DREAM CAME TRUE
+        </div>
+
+        <div class="postcard-actions">
+
+          <button
+            class="visit-button"
+            [disabled]="saving"
+            [attr.aria-pressed]="item.visited"
+            (click)="toggleVisited(item)">
+            <ion-icon
+              [name]="item.visited ? 'checkmark-circle' : 'ellipse-outline'">
+            </ion-icon>
+            {{ item.visited ? 'Visited' : 'Mark as visited' }}
+          </button>
+
+          <button
+            class="delete-button"
+            [disabled]="saving"
+            [attr.aria-label]="'Remove ' + item.destination"
+            (click)="deleteItem(item)">
+            <ion-icon name="trash-outline"></ion-icon>
+          </button>
+
+        </div>
+
+      </article>
+
+    </section>
+
+    <section
+      class="empty-state"
+      *ngIf="!loading && !errorMessage && filteredItems.length === 0">
+
+      <ion-icon name="flag-outline"></ion-icon>
+
+      <h2>
+        {{ items.length === 0 ? 'A world of possibilities' : 'No places here yet' }}
+      </h2>
+
+      <p>
+        {{ items.length === 0
+          ? 'Write down the places you dream of exploring.'
+          : 'Try a different filter.' }}
+      </p>
+
+    </section>
+
+    <footer>
+      All good adventures begin with a little dream.
+    </footer>
+
+  </main>
 </ion-content>

@@ -1,13 +1,247 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>profile</ion-title>
-  </ion-toolbar>
-</ion-header>
+﻿<ion-content>
+  <main class="profile-container">
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">profile</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">THE STORY OF A LITTLE EXPLORER</p>
+        <h1>My Passport<span>.</span></h1>
+        <p class="handwritten">A life full of little adventures.</p>
+      </div>
+
+      <ion-icon
+        class="header-icon"
+        name="globe-outline"
+        aria-hidden="true">
+      </ion-icon>
+    </header>
+
+    <section class="passport">
+
+      <div class="passport-top">
+        <span>WANDERNOTE</span>
+        <ion-icon name="globe-outline"></ion-icon>
+      </div>
+
+      <h2>TRAVEL PASSPORT</h2>
+
+      <div class="passport-identity">
+
+        <div class="passport-photo">
+          <div class="photo-tape" aria-hidden="true"></div>
+          <div class="avatar">{{ initials }}</div>
+          <span>Little Explorer</span>
+        </div>
+
+        <div class="identity-info">
+
+          <p class="field-label">NAME OF TRAVELER</p>
+
+          <div class="name-row" *ngIf="!editingName">
+            <h3>{{ travelerName }}</h3>
+
+            <button
+              class="icon-button"
+              aria-label="Edit traveler name"
+              (click)="startEditingName()">
+              <ion-icon name="create-outline"></ion-icon>
+            </button>
+          </div>
+
+          <div *ngIf="editingName" class="name-form">
+
+            <input
+              [(ngModel)]="draftName"
+              maxlength="40"
+              aria-label="Traveler name"
+              (keyup.enter)="saveName()">
+
+            <div class="name-actions">
+              <button
+                class="icon-button"
+                aria-label="Save traveler name"
+                (click)="saveName()">
+                <ion-icon name="checkmark-outline"></ion-icon>
+              </button>
+
+              <button
+                class="icon-button"
+                aria-label="Cancel editing name"
+                (click)="cancelEditingName()">
+                <ion-icon name="close-outline"></ion-icon>
+              </button>
+            </div>
+
+          </div>
+
+          <p class="name-error" role="alert" *ngIf="nameError">
+            {{ nameError }}
+          </p>
+
+          <p class="field-label">FIRST JOURNEY</p>
+
+          <p class="field-value">
+            {{ firstJourney
+              ? (firstJourney | date:'MMM d, y':'UTC')
+              : 'Yet to begin' }}
+          </p>
+
+          <p class="field-label">OCCUPATION</p>
+          <p class="field-value">Collector of memories</p>
+
+        </div>
+
+      </div>
+
+      <div class="passport-bottom">
+        <span>VALID FOR A LIFETIME OF ADVENTURES</span>
+        <ion-icon name="airplane-outline"></ion-icon>
+      </div>
+
+    </section>
+
+    <p class="status-message" *ngIf="loading">
+      Opening your passport...
+    </p>
+
+    <section class="error-state" *ngIf="errorMessage">
+      <p role="alert">{{ errorMessage }}</p>
+      <button (click)="loadProfile()">Try again</button>
+    </section>
+
+    <ng-container *ngIf="!loading && !errorMessage">
+
+      <section class="statistics-section">
+
+        <h2>My little milestones</h2>
+
+        <div class="stats-grid">
+
+          <article class="stat-card">
+            <ion-icon name="map-outline"></ion-icon>
+            <strong>{{ trips.length }}</strong>
+            <span>Trips recorded</span>
+          </article>
+
+          <article class="stat-card">
+            <ion-icon name="globe-outline"></ion-icon>
+            <strong>{{ countries.length }}</strong>
+            <span>Countries</span>
+          </article>
+
+          <article class="stat-card">
+            <ion-icon name="heart-outline"></ion-icon>
+            <strong>{{ favoriteTrips.length }}</strong>
+            <span>Favorites</span>
+          </article>
+
+          <article class="stat-card">
+            <ion-icon name="camera-outline"></ion-icon>
+            <strong>{{ photoCount }}</strong>
+            <span>Photos saved</span>
+          </article>
+
+          <article class="stat-card">
+            <ion-icon name="star-outline"></ion-icon>
+            <strong>{{ averageRating }}</strong>
+            <span>Average rating</span>
+          </article>
+
+          <article class="stat-card">
+            <ion-icon name="airplane-outline"></ion-icon>
+            <strong>{{ visitedCount }}</strong>
+            <span>Dreams fulfilled</span>
+          </article>
+
+        </div>
+
+      </section>
+
+      <section class="stamp-section">
+
+        <div class="section-heading">
+          <h2>Passport stamps</h2>
+          <span>{{ countries.length }} collected</span>
+        </div>
+
+        <div class="stamp-paper">
+
+          <div class="stamp-grid" *ngIf="countries.length > 0">
+
+            <article
+              class="country-stamp"
+              *ngFor="let country of countries">
+
+              <span>WANDERNOTE</span>
+
+              <ion-icon name="airplane-outline"></ion-icon>
+
+              <strong>{{ country.name }}</strong>
+
+              <small>
+                {{ country.count }}
+                {{ country.count === 1 ? 'trip' : 'trips' }}
+              </small>
+
+            </article>
+
+          </div>
+
+          <div class="empty-state" *ngIf="countries.length === 0">
+            <ion-icon name="globe-outline"></ion-icon>
+            <p>Your passport is waiting for its first stamp.</p>
+            <a routerLink="/add-trip">Record a trip</a>
+          </div>
+
+          <p class="stamp-note">
+            Every stamp tells a story.
+          </p>
+
+        </div>
+
+      </section>
+
+      <section class="favorites-section">
+
+        <div class="section-heading">
+          <h2>Close to my heart</h2>
+
+          <a routerLink="/journal">
+            Journal
+            <ion-icon name="arrow-forward-outline"></ion-icon>
+          </a>
+        </div>
+
+        <p class="section-note">
+          The memories I never want to forget.
+        </p>
+
+        <div class="favorites-grid" *ngIf="favoriteTrips.length > 0">
+
+          <app-trip-card
+            *ngFor="let trip of favoriteTrips"
+            [trip]="trip">
+          </app-trip-card>
+
+        </div>
+
+        <div class="empty-state favorite-empty"
+          *ngIf="favoriteTrips.length === 0">
+
+          <ion-icon name="heart-outline"></ion-icon>
+
+          <p>Save your favorite adventures here.</p>
+
+          <a routerLink="/journal">Explore my journal</a>
+
+        </div>
+
+      </section>
+
+    </ng-container>
+
+    <footer>
+      Not all those who wander are lost.
+    </footer>
+
+  </main>
 </ion-content>
